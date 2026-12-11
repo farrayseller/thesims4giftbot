@@ -221,7 +221,7 @@
             font-weight: 600;
         }
 
-        /* Кнопка */
+        /* Кнопка загрузки */
 
         .download-button {
             display: inline-flex;
@@ -258,6 +258,37 @@
             filter: brightness(1.08);
 
             box-shadow: 0 10px 28px rgba(58,157,210,0.32);
+        }
+
+        /* Кнопка возврата */
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            width: 100%;
+            padding: 13px 20px;
+
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+
+            background: rgba(0,0,0,0.18);
+
+            color: #aab7c3;
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 500;
+
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: #66c0f4;
+            border-color: rgba(102,192,244,0.3);
+            background: rgba(102,192,244,0.05);
         }
 
         /* Разделитель */
@@ -507,6 +538,15 @@
             </div>
 
         </div>
+
+        <!-- Возврат на главную -->
+
+        <div class="divider"></div>
+
+        <a class="back-button" href="index.html">
+            <span>←</span>
+            Вернуться на страницу установки
+        </a>
 
         <div class="divider"></div>
 
