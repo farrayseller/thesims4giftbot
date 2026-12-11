@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,20 +7,16 @@
 
     <title>Установка игры The Sims 4</title>
 
-    <!-- Иконка сайта -->
-    <link
-        rel="icon"
-        type="image/jpeg"
-        href="https://shared.fastly.steamstatic.com/community_assets/images/apps/1222670/ca6bc8b2411bce4a2cd325ab75f0204bc3a4ad98.jpg"
-    >
+    <link rel="icon"
+          type="image/jpeg"
+          href="https://shared.fastly.steamstatic.com/community_assets/images/apps/1222670/ca6bc8b2411bce4a2cd325ab75f0204bc3a4ad98.jpg">
 
     <style>
         * {
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             margin: 0;
             padding: 0;
             min-height: 100%;
@@ -27,11 +24,9 @@
 
         body {
             min-height: 100vh;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             padding: 30px 20px;
 
             font-family:
@@ -64,63 +59,55 @@
             max-width: 680px;
         }
 
-        /* Карточка */
+        /* Основная карточка */
 
         .card {
             position: relative;
-
             padding: 46px;
 
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px;
 
             background:
                 linear-gradient(
                     145deg,
-                    rgba(27, 38, 50, 0.96),
-                    rgba(17, 25, 34, 0.97)
+                    rgba(27,38,50,0.96),
+                    rgba(17,25,34,0.97)
                 );
 
             box-shadow:
-                0 30px 80px rgba(0, 0, 0, 0.45),
-                0 0 50px rgba(55, 145, 200, 0.06);
+                0 30px 80px rgba(0,0,0,0.45),
+                0 0 50px rgba(55,145,200,0.06);
 
             overflow: hidden;
         }
 
-        /* Небольшой свет сверху карточки */
-
         .card::before {
             content: "";
-
             position: absolute;
-
             top: 0;
             left: 12%;
             right: 12%;
-
             height: 1px;
 
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(103, 193, 245, 0.7),
+                rgba(103,193,245,0.7),
                 transparent
             );
         }
 
-        /* Верх */
+        /* Шапка */
 
         .header {
             text-align: center;
-
             margin-bottom: 38px;
         }
 
         .icon {
             width: 64px;
             height: 64px;
-
             margin: 0 auto 22px;
 
             display: flex;
@@ -129,35 +116,28 @@
 
             border-radius: 16px;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    #214f6c,
-                    #173347
-                );
+            background: linear-gradient(
+                145deg,
+                #214f6c,
+                #173347
+            );
 
-            border: 1px solid rgba(103, 193, 245, 0.18);
+            border: 1px solid rgba(103,193,245,0.18);
 
-            box-shadow:
-                0 10px 30px rgba(0, 0, 0, 0.25);
-
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
             overflow: hidden;
         }
 
         .icon img {
             width: 100%;
             height: 100%;
-
             display: block;
-
             object-fit: cover;
         }
 
         h1 {
             margin: 0;
-
             color: #ffffff;
-
             font-size: 28px;
             font-weight: 500;
             letter-spacing: -0.4px;
@@ -165,31 +145,26 @@
 
         .subtitle {
             margin: 12px auto 0;
-
             max-width: 480px;
 
             color: #8996a3;
-
             font-size: 15px;
             line-height: 1.6;
         }
 
-        /* Основной блок */
+        /* Установка */
 
         .install-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             gap: 30px;
 
             padding: 22px;
-
             border-radius: 12px;
 
-            background: rgba(0, 0, 0, 0.18);
-
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0,0,0,0.18);
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
         .install-info {
@@ -198,21 +173,18 @@
 
         .install-title {
             margin-bottom: 7px;
-
             color: #e9eef3;
-
             font-size: 15px;
             font-weight: 500;
         }
 
         .install-description {
             color: #788592;
-
             font-size: 13px;
             line-height: 1.5;
         }
 
-        /* Кнопка */
+        /* Кнопка Steam */
 
         .steam-button {
             flex-shrink: 0;
@@ -222,25 +194,21 @@
             justify-content: center;
 
             padding: 13px 23px;
-
             border-radius: 8px;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #66c0f4,
-                    #3b9bd0
-                );
+            background: linear-gradient(
+                135deg,
+                #66c0f4,
+                #3b9bd0
+            );
 
             color: #ffffff;
-
             text-decoration: none;
 
             font-size: 14px;
             font-weight: 600;
 
-            box-shadow:
-                0 7px 22px rgba(58, 157, 210, 0.22);
+            box-shadow: 0 7px 22px rgba(58,157,210,0.22);
 
             transition:
                 transform 0.18s ease,
@@ -250,11 +218,8 @@
 
         .steam-button:hover {
             transform: translateY(-2px);
-
             filter: brightness(1.08);
-
-            box-shadow:
-                0 10px 28px rgba(58, 157, 210, 0.32);
+            box-shadow: 0 10px 28px rgba(58,157,210,0.32);
         }
 
         .steam-button:active {
@@ -263,19 +228,122 @@
 
         .button-icon {
             margin-right: 8px;
-
             font-size: 13px;
+        }
+
+        /* Дополнительные товары */
+
+        .products {
+            margin-top: 38px;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .products-title {
+            color: #e8edf2;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .products-subtitle {
+            margin-top: 8px;
+            color: #788592;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+
+            padding: 14px;
+
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,0.06);
+
+            background: rgba(0,0,0,0.16);
+
+            text-decoration: none;
+
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .product-item:hover {
+            border-color: rgba(102,192,244,0.3);
+            background: rgba(102,192,244,0.04);
+            transform: translateY(-2px);
+        }
+
+        .product-image {
+            width: 108px;
+            height: 108px;
+            flex-shrink: 0;
+
+            border-radius: 8px;
+            object-fit: cover;
+
+            background: #111922;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-name {
+            color: #e8edf2;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .product-description {
+            margin-top: 7px;
+            color: #788592;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .product-link {
+            display: inline-block;
+            margin-top: 11px;
+
+            color: #66c0f4;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-arrow {
+            flex-shrink: 0;
+            color: #536575;
+            font-size: 21px;
+            padding: 0 5px;
+        }
+
+        .product-item:hover .product-arrow {
+            color: #66c0f4;
         }
 
         /* Разделитель */
 
         .divider {
             height: 1px;
-
             margin: 34px 0;
-
-            background:
-                rgba(255, 255, 255, 0.07);
+            background: rgba(255,255,255,0.07);
         }
 
         /* Благодарность */
@@ -286,37 +354,28 @@
 
         .thanks-title {
             margin-bottom: 10px;
-
             color: #dce3e9;
-
             font-size: 15px;
         }
 
         .thanks-title a {
             color: #66c0f4;
-
             font-weight: 600;
-
             text-decoration: none;
-
             transition: color 0.15s ease;
         }
 
         .thanks-title a:hover {
             color: #8bd5ff;
-
             text-decoration: underline;
         }
 
         .thanks-text {
             max-width: 470px;
-
             margin: 0 auto;
 
             color: #707d89;
-
             font-size: 13px;
-
             line-height: 1.6;
         }
 
@@ -324,18 +383,14 @@
 
         .footer {
             margin-top: 25px;
-
             text-align: center;
-
             color: #4f5b66;
-
             font-size: 11px;
         }
 
         /* Мобильная версия */
 
         @media (max-width: 600px) {
-
             body {
                 padding: 20px 14px;
             }
@@ -350,16 +405,58 @@
 
             .install-box {
                 flex-direction: column;
-
                 align-items: stretch;
-
                 gap: 18px;
             }
 
             .steam-button {
                 width: 100%;
             }
+
+            .products {
+                margin-top: 32px;
+            }
+
+            .product-item {
+                gap: 12px;
+                padding: 11px;
+            }
+
+            .product-image {
+                width: 82px;
+                height: 82px;
+            }
+
+            .product-name {
+                font-size: 12px;
+            }
+
+            .product-description {
+                font-size: 11px;
+            }
+
+            .product-link {
+                font-size: 11px;
+                margin-top: 8px;
+            }
+
+            .product-arrow {
+                font-size: 17px;
+                padding: 0;
+            }
         }
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 28px 16px;
+            }
+
+            .product-image {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
     </style>
 </head>
 
@@ -368,6 +465,8 @@
     <main class="container">
 
         <section class="card">
+
+            <!-- Шапка -->
 
             <div class="header">
 
@@ -378,9 +477,7 @@
                     >
                 </div>
 
-                <h1>
-                    The Sims 4
-                </h1>
+                <h1>The Sims 4</h1>
 
                 <p class="subtitle">
                     Нажмите кнопку ниже, чтобы начать установку.
@@ -388,6 +485,7 @@
 
             </div>
 
+            <!-- Установка игры -->
 
             <div class="install-box">
 
@@ -403,7 +501,6 @@
 
                 </div>
 
-
                 <a
                     class="steam-button"
                     href="steam://install/1222670"
@@ -414,9 +511,139 @@
 
             </div>
 
+            <!-- Дополнительные товары -->
+
+            <div class="products">
+
+                <div class="products-header">
+
+                    <div class="products-title">
+                        ЕЩЁ ДЛЯ THE SIMS 4
+                    </div>
+
+                    <div class="products-subtitle">
+                        Дополните свою игру новыми возможностями
+                    </div>
+
+                </div>
+
+                <div class="product-list">
+
+                    <!-- Все дополнения -->
+
+                    <a
+                        class="product-item"
+                        href="https://playerok.com/products/102d99e5d1db-the-sims-4-vse-dopolneniya-114-dlc-na-vash-steam-rf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        <img
+                            class="product-image"
+                            src="https://i.playerok.com/yAUewWKKCUJOzkk6SgQ3qwhcyiuKzj2d7LVUNRmGGGA/wm:0.8:soea:5:2:0.2/rs:fill:0:1000:0/g:no/quality:99/czM6Ly9wbGF5ZXJvay8vaW1hZ2VzLzFmMWM3NDBkLTViZjgtNjk5MC05ZDhkLTgyMGVlODU5NGU0Yy5wbmc.jpg"
+                            alt="Все дополнения The Sims 4"
+                            loading="lazy"
+                        >
+
+                        <div class="product-info">
+
+                            <div class="product-name">
+                                Все дополнения для игры
+                            </div>
+
+                            <div class="product-description">
+                                114 DLC для The Sims 4 на ваш Steam
+                            </div>
+
+                            <span class="product-link">
+                                Посмотреть товар →
+                            </span>
+
+                        </div>
+
+                        <span class="product-arrow">›</span>
+
+                    </a>
+
+                    <!-- PREMIUM 16K -->
+
+                    <a
+                        class="product-item"
+                        href="https://playerok.com/products/d0fc15fc9fe7-the-sims-4-luchshaya-premium-sborka-modov-16000-38-gb"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        <img
+                            class="product-image"
+                            src="https://i.playerok.com/XHstMKrYU38ZoXaM2VReTN7SMmtsGUpvjIXNmI9eLrk/wm:0.8:soea:5:2:0.2/rs:fill:0:1000:0/g:no/quality:99/czM6Ly9wbGF5ZXJvay8vaW1hZ2VzLzFmMWY0MGU4LTRmNjQtNmU5MC0zNjkxLWEwYTEyMjBhOWRjZi5wbmc.jpg"
+                            alt="PREMIUM сборка 16000 модов"
+                            loading="lazy"
+                        >
+
+                        <div class="product-info">
+
+                            <div class="product-name">
+                                PREMIUM — 16.000+ модов
+                            </div>
+
+                            <div class="product-description">
+                                38 ГБ • Большая подборка модов
+                            </div>
+
+                            <span class="product-link">
+                                Посмотреть товар →
+                            </span>
+
+                        </div>
+
+                        <span class="product-arrow">›</span>
+
+                    </a>
+
+                    <!-- ULTIMATE 30K -->
+
+                    <a
+                        class="product-item"
+                        href="https://playerok.com/products/639d7cefef3c-the-sims-4-ogromnaya-ultimate-sborka-modov-30000-69-gb"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        <img
+                            class="product-image"
+                            src="https://i.playerok.com/AosoTV9NcRA_WLwMKZCYoIEw4UYvSX3hMz-79_fE_UM/wm:0.8:soea:5:2:0.2/rs:fill:0:1000:0/g:no/quality:99/czM6Ly9wbGF5ZXJvay8vaW1hZ2VzLzFmMWYxYjI2LThkOGYtNmUwMC02MWIzLTkxNDQwNjQ0ZjIwMC5wbmc.jpg"
+                            alt="ULTIMATE сборка 30000 модов"
+                            loading="lazy"
+                        >
+
+                        <div class="product-info">
+
+                            <div class="product-name">
+                                ULTIMATE — 30.000+ модов
+                            </div>
+
+                            <div class="product-description">
+                                69 ГБ • Огромная коллекция модов
+                            </div>
+
+                            <span class="product-link">
+                                Посмотреть товар →
+                            </span>
+
+                        </div>
+
+                        <span class="product-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </div>
 
             <div class="divider"></div>
 
+            <!-- Благодарность -->
 
             <div class="thanks">
 
