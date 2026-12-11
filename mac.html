@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Установка The Sims 4 на Mac</title>
+
+    <link rel="icon"
+          type="image/jpeg"
+          href="https://shared.fastly.steamstatic.com/community_assets/images/apps/1222670/ca6bc8b2411bce4a2cd325ab75f0204bc3a4ad98.jpg">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            color: #e8edf2;
+
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(45, 105, 145, 0.20),
+                    transparent 45%
+                ),
+                linear-gradient(
+                    145deg,
+                    #0c1117 0%,
+                    #111922 50%,
+                    #0b1016 100%
+                );
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+        }
+
+        /* Основная карточка */
+
+        .card {
+            position: relative;
+            padding: 46px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(27,38,50,0.96),
+                rgba(17,25,34,0.97)
+            );
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.45),
+                0 0 50px rgba(55,145,200,0.06);
+
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(103,193,245,0.7),
+                transparent
+            );
+        }
+
+        /* Шапка */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background: linear-gradient(
+                145deg,
+                #214f6c,
+                #173347
+            );
+
+            border: 1px solid rgba(103,193,245,0.18);
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+            overflow: hidden;
+        }
+
+        .icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            margin: 12px auto 0;
+            max-width: 470px;
+
+            color: #8996a3;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Системные требования */
+
+        .requirements {
+            padding: 18px 20px;
+            margin-bottom: 30px;
+
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,0.06);
+
+            background: rgba(0,0,0,0.17);
+        }
+
+        .requirements-title {
+            margin-bottom: 13px;
+
+            color: #dce5ed;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .requirements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .requirement {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .requirement span:first-child {
+            color: #788592;
+        }
+
+        .requirement span:last-child {
+            color: #c5d0da;
+            text-align: right;
+        }
+
+        .requirement-note {
+            margin-top: 13px;
+            color: #687786;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* Кнопка */
+
+        .download-box {
+            padding: 22px;
+
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+
+            background: rgba(0,0,0,0.18);
+
+            text-align: center;
+        }
+
+        .download-title {
+            margin-bottom: 8px;
+            color: #e9eef3;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .download-description {
+            margin-bottom: 19px;
+
+            color: #788592;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 25px;
+
+            border-radius: 8px;
+
+            background: linear-gradient(
+                135deg,
+                #66c0f4,
+                #3b9bd0
+            );
+
+            color: #ffffff;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            box-shadow: 0 7px 22px rgba(58,157,210,0.22);
+
+            transition:
+                transform 0.18s ease,
+                box-shadow 0.18s ease,
+                filter 0.18s ease;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+
+            box-shadow: 0 10px 28px rgba(58,157,210,0.32);
+        }
+
+        .download-button:active {
+            transform: translateY(0);
+        }
+
+        /* Разделитель */
+
+        .divider {
+            height: 1px;
+            margin: 34px 0;
+
+            background: rgba(255,255,255,0.07);
+        }
+
+        /* Инструкция */
+
+        .section-title {
+            margin-bottom: 22px;
+
+            color: #e8edf2;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+
+            padding: 19px;
+
+            border-radius: 11px;
+            border: 1px solid rgba(255,255,255,0.055);
+
+            background: rgba(0,0,0,0.14);
+        }
+
+        .step-number {
+            width: 31px;
+            height: 31px;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: rgba(102,192,244,0.12);
+            border: 1px solid rgba(102,192,244,0.16);
+
+            color: #66c0f4;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .step-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-title {
+            margin-bottom: 8px;
+
+            color: #e5ebf0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .step-description {
+            color: #8996a3;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .step-description strong {
+            color: #cbd6df;
+            font-weight: 600;
+        }
+
+        .inline-link {
+            color: #66c0f4;
+            text-decoration: none;
+        }
+
+        .inline-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Важное замечание */
+
+        .notice {
+            margin-top: 25px;
+            padding: 18px 20px;
+
+            border-radius: 10px;
+
+            background: rgba(102,192,244,0.055);
+            border: 1px solid rgba(102,192,244,0.13);
+        }
+
+        .notice-title {
+            margin-bottom: 8px;
+
+            color: #a9dafa;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .notice-text {
+            color: #8996a3;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* Дополнительная информация */
+
+        .extra {
+            margin-top: 30px;
+        }
+
+        .extra-title {
+            margin-bottom: 16px;
+
+            color: #dce5ed;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .extra-item {
+            padding: 15px 17px;
+            margin-bottom: 10px;
+
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,0.05);
+
+            background: rgba(0,0,0,0.13);
+        }
+
+        .extra-item a {
+            display: block;
+
+            color: #66c0f4;
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .extra-item a:hover {
+            color: #8bd5ff;
+        }
+
+        .extra-item p {
+            margin: 6px 0 0;
+
+            color: #788592;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* Возврат */
+
+        .back-link {
+            display: block;
+            margin-top: 28px;
+
+            text-align: center;
+
+            color: #788592;
+            text-decoration: none;
+
+            font-size: 12px;
+
+            transition: color 0.15s ease;
+        }
+
+        .back-link:hover {
+            color: #66c0f4;
+        }
+
+        /* Благодарность */
+
+        .thanks {
+            text-align: center;
+        }
+
+        .thanks-title {
+            margin-bottom: 10px;
+
+            color: #dce3e9;
+            font-size: 15px;
+        }
+
+        .thanks-title a {
+            color: #66c0f4;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .thanks-title a:hover {
+            color: #8bd5ff;
+            text-decoration: underline;
+        }
+
+        .thanks-text {
+            max-width: 470px;
+            margin: 0 auto;
+
+            color: #707d89;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Мобильная версия */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .card {
+                padding: 32px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .requirement {
+                font-size: 11px;
+            }
+
+            .step {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .step-title {
+                font-size: 13px;
+            }
+
+            .step-description {
+                font-size: 12px;
+            }
+
+            .download-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 27px 15px;
+            }
+
+            .requirement {
+                gap: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="card">
+
+        <!-- Шапка -->
+
+        <div class="header">
+
+            <div class="icon">
+                <img
+                    src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/library_600x900_2x.jpg"
+                    alt="The Sims 4"
+                >
+            </div>
+
+            <h1>The Sims 4 для Mac</h1>
+
+            <p class="subtitle">
+                Подробная инструкция по скачиванию и установке
+                игры через официальное приложение EA app.
+            </p>
+
+        </div>
+
+        <!-- Системные требования -->
+
+        <div class="requirements">
+
+            <div class="requirements-title">
+                Минимальные требования
+            </div>
+
+            <div class="requirements-list">
+
+                <div class="requirement">
+                    <span>Операционная система</span>
+                    <span>macOS 10.15 Catalina</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Процессор</span>
+                    <span>Intel Core i3 или лучше</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Оперативная память</span>
+                    <span>От 4 ГБ</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Свободное место</span>
+                    <span>От 25 ГБ</span>
+                </div>
+
+                <div class="requirement">
+                    <span>Графика</span>
+                    <span>Поддержка Metal</span>
+                </div>
+
+            </div>
+
+            <div class="requirement-note">
+                Для установки EA app требуется macOS 10.15.8
+                или новее. Рекомендуем иметь не менее 50 ГБ
+                свободного места для комфортной установки игры
+                и дополнительного контента.
+            </div>
+
+        </div>
+
+        <!-- Загрузка EA app -->
+
+        <div class="download-box">
+
+            <div class="download-title">
+                Шаг 1. Скачайте EA app
+            </div>
+
+            <div class="download-description">
+                Перейдите на официальный сайт Electronic Arts
+                и загрузите версию приложения для macOS.
+            </div>
+
+            <a
+                class="download-button"
+                href="https://www.ea.com/ea-app"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Скачать EA app для Mac ↗
+            </a>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Основная инструкция -->
+
+        <div class="section-title">
+            Установка The Sims 4
+        </div>
+
+        <div class="steps">
+
+            <!-- Шаг 1 -->
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Установите EA app
+                    </div>
+
+                    <div class="step-description">
+                        Откройте скачанный установочный файл.
+                        Следуйте инструкциям на экране.
+                        Если появится окно с приложениями,
+                        перетащите значок EA app в папку
+                        <strong>Applications (Программы)</strong>.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 2 -->
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Запустите EA app
+                    </div>
+
+                    <div class="step-description">
+                        Откройте папку Applications,
+                        найдите EA app и запустите приложение.
+                        При необходимости подтвердите открытие
+                        программы в macOS.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 3 -->
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Войдите в EA Account
+                    </div>
+
+                    <div class="step-description">
+                        Авторизуйтесь в существующем аккаунте EA
+                        или создайте новый.
+                        Для игры в The Sims 4 необходим EA Account.
+                        <br><br>
+                        <strong>
+                            Если вы уже играли в The Sims 4 на Windows,
+                            используйте тот же аккаунт EA.
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 4 -->
+
+            <div class="step">
+
+                <div class="step-number">4</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Найдите The Sims 4
+                    </div>
+
+                    <div class="step-description">
+                        Откройте раздел поиска в EA app
+                        и введите <strong>The Sims 4</strong>.
+                        Выберите игру в результатах поиска.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 5 -->
+
+            <div class="step">
+
+                <div class="step-number">5</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Начните загрузку игры
+                    </div>
+
+                    <div class="step-description">
+                        На странице игры нажмите
+                        <strong>Download (Загрузить)</strong>.
+                        Выберите папку установки и язык игры,
+                        затем подтвердите условия использования
+                        и нажмите Download.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 6 -->
+
+            <div class="step">
+
+                <div class="step-number">6</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Дождитесь окончания установки
+                    </div>
+
+                    <div class="step-description">
+                        EA app автоматически загрузит
+                        и установит необходимые файлы.
+                        Не закрывайте приложение до завершения загрузки.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Шаг 7 -->
+
+            <div class="step">
+
+                <div class="step-number">7</div>
+
+                <div class="step-content">
+
+                    <div class="step-title">
+                        Запустите The Sims 4
+                    </div>
+
+                    <div class="step-description">
+                        После завершения установки вместо кнопки
+                        Download появится <strong>Play (Играть)</strong>.
+                        Нажмите её, чтобы запустить игру.
+                        <br><br>
+                        <strong>Готово! Приятной игры! 🎮</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Важная информация -->
+
+        <div class="notice">
+
+            <div class="notice-title">
+                Важно!
+            </div>
+
+            <div class="notice-text">
+                The Sims 4 для macOS распространяется
+                в цифровом формате. Установка игры выполняется
+                через EA app. Диски с Windows-версией игры
+                не подходят для непосредственной установки на Mac.
+            </div>
+
+        </div>
+
+        <!-- Дополнительная информация -->
+
+        <div class="extra">
+
+            <div class="extra-title">
+                Полезные материалы
+            </div>
+
+            <div class="extra-item">
+
+                <a
+                    href="https://help.ea.com/en/articles/the-sims/the-sims-4/base-game-install/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Официальная инструкция по установке ↗
+                </a>
+
+                <p>
+                    Подробная справка EA по загрузке базовой игры.
+                </p>
+
+            </div>
+
+            <div class="extra-item">
+
+                <a
+                    href="https://help.ea.com/en/articles/the-sims/the-sims-4/pack-install/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Установка дополнений и DLC ↗
+                </a>
+
+                <p>
+                    Как устанавливать и проверять игровые дополнения.
+                </p>
+
+            </div>
+
+            <div class="extra-item">
+
+                <a
+                    href="https://help.ea.com/en/articles/the-sims/the-sims-4/system-requirements/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Системные требования The Sims 4 ↗
+                </a>
+
+                <p>
+                    Полный список требований к компьютеру.
+                </p>
+
+            </div>
+
+            <div class="extra-item">
+
+                <a
+                    href="https://help.ea.com/en/articles/the-sims/the-sims-4/switching-from-pc-to-mac/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Переход с Windows на Mac ↗
+                </a>
+
+                <p>
+                    Полезная информация для тех,
+                    кто раньше играл на Windows.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Возврат на главную -->
+
+        <a class="back-link" href="index.html">
+            ← Вернуться на страницу установки Windows
+        </a>
+
+        <div class="divider"></div>
+
+        <!-- Благодарность -->
+
+        <div class="thanks">
+
+            <div class="thanks-title">
+                Спасибо за покупку у продавца
+                <a href="#">Farray</a>
+            </div>
+
+            <p class="thanks-text">
+                Желаем приятной игры и хорошего времяпровождения!
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
